@@ -44,10 +44,19 @@ The two phones connect directly over local Wi-Fi. There is no account, no ads, a
 
 ## Editions
 
-| Branch | Intended for | Differences |
+Phone Remote comes in two editions, because Google Play policy restricts some features and permissions.
+
+| | Open source ([`main`](../../tree/main)) | Google Play ([`google-play`](../../tree/google-play)) |
 |---|---|---|
-| [`main`](../../tree/main) | Open source and sideloading | Full feature set |
-| [`google-play`](../../tree/google-play) | Google Play | Removes features and permissions that conflict with Play policy: automatic approval of the screen capture dialog, accessibility auto-restore, the battery-exemption permission, and screen content access. Adds consent dialogs and a privacy policy link. |
+| Screen mirroring, touch control, notifications | Yes | Yes |
+| Start mirroring from the Client | Yes, if the Host owner opts in | No, start it on the Host |
+| Restore accessibility after a force stop | Yes, with an ADB grant | No |
+| Battery optimization | Opens the permission prompt | Opens the system settings list |
+| Accessibility service reads screen content | Only to approve the screen capture dialog | No |
+| Consent dialogs for accessibility and notification access | No | Yes |
+| Privacy policy link in the app | No | Yes |
+
+The [privacy policy](https://apps.awandigitals.com/phone-remote/privacy-policy) covers the Google Play edition.
 
 ## Getting started
 
