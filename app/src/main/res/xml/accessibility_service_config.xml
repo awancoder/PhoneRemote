@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Layanan ini tidak menerima event aksesibilitas. Dipakai untuk dispatchGesture()
-  (tap/swipe/unlock) dan performGlobalAction() atas perintah HP Client. Isi jendela hanya
-  dibaca untuk menekan tombol pada dialog izin rekam layar, bila opsi itu diaktifkan.
+  Layanan ini tidak menerima event aksesibilitas dan tidak membaca isi layar. Hanya dipakai untuk
+  dispatchGesture() (tap/swipe/unlock) dan performGlobalAction() atas perintah HP Client.
 -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityFeedbackType="feedbackGeneric"
-    android:accessibilityFlags="flagDefault|flagReportViewIds"
     android:canPerformGestures="true"
-    android:canRetrieveWindowContent="true"
+    android:canRetrieveWindowContent="false"
     android:description="@string/accessibility_service_description"
     android:notificationTimeout="100" />

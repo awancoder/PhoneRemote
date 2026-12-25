@@ -19,7 +19,6 @@ import android.os.Build
 import android.os.PowerManager
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
-import android.view.accessibility.AccessibilityNodeInfo
 import com.awandigitals.phoneremote.PhoneRemoteApp
 import com.awandigitals.phoneremote.core.protocol.ActionResult
 import com.awandigitals.phoneremote.core.protocol.GestureKind
@@ -98,7 +97,6 @@ class RemoteAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
-        PhoneRemoteApp.from(this).container.prefs.keepAccessibility = true
         Log.i(TAG, "Accessibility service terhubung")
     }
 
@@ -108,8 +106,6 @@ class RemoteAccessibilityService : AccessibilityService() {
     override fun onInterrupt() = Unit
 
     override fun onUnbind(intent: Intent?): Boolean {
-        // Dipanggil saat pengguna mematikannya sendiri (tidak saat force stop): jangan dipulihkan.
-        PhoneRemoteApp.from(this).container.prefs.keepAccessibility = false
         if (instance === this) instance = null
         return super.onUnbind(intent)
     }
@@ -146,50 +142,6 @@ class RemoteAccessibilityService : AccessibilityService() {
 
             else -> ActionResult(action, false, tr(R.string.res_unknown_cmd))
         }
-    }
-
-    // --------------------------------------------------------- mirror dari Client
-
-    /**
-     * Membuka dialog izin rekam layar lalu menekan tombol setujunya. Hanya dipanggil bila pemilik
-     * HP Host mengaktifkan opsi "Boleh dinyalakan dari Client".
-     */
-    suspend fun startScreenMirror(isActive: () -> Boolean): ActionResult = withContext(Dispatchers.Main) {
-        val action = MessageType.ACTION_START_MIRROR
-        sequenceMutex.withLock {
-            if (isActive()) return@withLock ActionResult(action, true, tr(R.string.res_mirror_already))
-            val unlock = wakeAndUnlock(action)
-            if (!unlock.success) return@withLock unlock
-            startActivity(
-                Intent(this@RemoteAccessibilityService, MirrorConsentActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
-            if (!clickCaptureConsent()) {
-                return@withLock ActionResult(action, false, tr(R.string.res_consent_failed))
-            }
-            repeat(CONSENT_POLLS) {
-                if (isActive()) return@withLock ActionResult(action, true, tr(R.string.res_mirror_on))
-                delay(CONSENT_POLL_MS)
-            }
-            ActionResult(action, false, tr(R.string.res_mirror_fail))
-        }
-    }
-
-    /** Hanya menyentuh tombol positif dialog milik System UI, selama permintaan ini berlangsung. */
-    private suspend fun clickCaptureConsent(): Boolean {
-        repeat(CONSENT_POLLS) {
-            delay(CONSENT_POLL_MS)
-            val root = rootInActiveWindow ?: return@repeat
-            if (root.packageName?.toString() != SYSTEM_UI) return@repeat
-            val button = root.findAccessibilityNodeInfosByViewId("android:id/button1").firstOrNull()
-            if (button != null && button.isEnabled &&
-                button.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-            ) {
-                return true
-            }
-        }
-        Log.w(TAG, "Tombol izin rekam layar tidak ditemukan: ${rootInActiveWindow?.packageName}")
-        return false
     }
 
     // ------------------------------------------------------------- wake & unlock
@@ -406,10 +358,6 @@ class RemoteAccessibilityService : AccessibilityService() {
 
     companion object {
         private const val TAG = "RemoteA11y"
-
-        private const val SYSTEM_UI = "com.android.systemui"
-        private const val CONSENT_POLLS = 30
-        private const val CONSENT_POLL_MS = 200L
 
         private const val WAKE_HOLD_MS = 5_000L
         private const val KEYGUARD_SETTLE_MS = 450L

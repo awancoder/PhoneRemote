@@ -19,12 +19,6 @@
 
     <!-- Notifikasi & baterai -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-
-    <!-- Hanya efektif bila diberikan lewat ADB: menyalakan kembali aksesibilitas setelah force stop -->
-    <uses-permission
-        android:name="android.permission.WRITE_SECURE_SETTINGS"
-        tools:ignore="ProtectedPermissions" />
 
     <!-- Boleh melihat daftar aplikasi ber-launcher tanpa QUERY_ALL_PACKAGES -->
     <queries>
@@ -93,14 +87,6 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
         </service>
-
-        <!-- Dialog izin rekam layar atas permintaan Client (opt-in di Host) -->
-        <activity
-            android:name=".host.MirrorConsentActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:taskAffinity=""
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <!-- ===== CLIENT (HP B) ===== -->
 

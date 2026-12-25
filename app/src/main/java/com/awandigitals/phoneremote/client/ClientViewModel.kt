@@ -147,7 +147,6 @@ class ClientViewModel(private val container: AppContainer) : ViewModel() {
     // ---- perintah ke Host ----
     fun wakeAndUnlock() = repo.wakeAndUnlock()
 
-    fun startHostMirror() = repo.startHostMirror()
 
     fun launchApp(app: AppInfo) {
         repo.launchApp(app.packageName)

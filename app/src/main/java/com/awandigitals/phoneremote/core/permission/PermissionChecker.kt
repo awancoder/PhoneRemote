@@ -85,10 +85,6 @@ object SettingsIntents {
 
     fun accessibility() = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
 
-    fun ignoreBatteryOptimizations(context: Context) =
-        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-            .setData(Uri.parse("package:${context.packageName}"))
-
     fun batteryOptimizationList() = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
 
     fun appDetails(context: Context) =

@@ -587,7 +587,6 @@ class ClientRepository(
 
             MessageType.SCREEN_STATUS -> {
                 _screenStatus.value = ScreenStatus.fromJson(p)
-                requestMirrorIfNeeded()
             }
 
             MessageType.APP_LIST -> _apps.value = AppInfo.listFromJson(p)
@@ -638,21 +637,6 @@ class ClientRepository(
 
     fun wakeAndUnlock() {
         send(MessageType.ACTION_WAKE_AND_UNLOCK)
-        if (!_screenStatus.value.available) startHostMirror()
-    }
-
-    fun startHostMirror() {
-        send(MessageType.ACTION_START_MIRROR)
-    }
-
-    /** Sekali per pembukaan layar penuh, agar mirror yang sengaja dimatikan Host tidak dipaksa nyala lagi. */
-    private var mirrorRequested = false
-
-    private fun requestMirrorIfNeeded() {
-        if (mirrorRequested || !_fullscreenMirror.value) return
-        if (_state.value !is ClientState.Connected) return
-        mirrorRequested = true
-        if (!_screenStatus.value.available) startHostMirror()
     }
 
     fun openNotification(notifId: String, packageName: String) = send(
@@ -738,8 +722,6 @@ class ClientRepository(
     fun enterFullscreenMirror(hint: String? = null) {
         _openingHint.value = hint
         _fullscreenMirror.value = true
-        mirrorRequested = false
-        requestMirrorIfNeeded()
     }
 
     fun exitFullscreenMirror() {

@@ -119,8 +119,6 @@ fun HostScreen(vm: HostViewModel, onSwitchRole: () -> Unit) {
     val mirrorAll by vm.mirrorAll.collectAsStateWithLifecycle()
     val mirrored by vm.mirroredPackages.collectAsStateWithLifecycle()
 
-    val remoteMirrorStart by vm.remoteMirrorStart.collectAsStateWithLifecycle()
-
     var menuOpen by rememberSaveable { mutableStateOf(false) }
     var showAppPicker by rememberSaveable { mutableStateOf(false) }
     var confirmSwitch by rememberSaveable { mutableStateOf(false) }
@@ -203,24 +201,6 @@ fun HostScreen(vm: HostViewModel, onSwitchRole: () -> Unit) {
                     status = screenStatus,
                     onEnable = requestScreenMirror,
                     onDisable = vm::stopScreenMirror,
-                )
-                RowDivider()
-                SettingRow(
-                    title = stringResource(R.string.remote_start_title),
-                    subtitle = stringResource(R.string.remote_start_desc),
-                    modifier = Modifier.clip(ControlShape)
-                        .clickable { vm.setRemoteMirrorStart(!remoteMirrorStart) },
-                    leading = {
-                        Icon(
-                            painterResource(R.drawable.ic_role_client),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.size(22.dp),
-                        )
-                    },
-                    trailing = {
-                        Switch(checked = remoteMirrorStart, onCheckedChange = vm::setRemoteMirrorStart)
-                    },
                 )
                 RowDivider()
                 MirroringRow(

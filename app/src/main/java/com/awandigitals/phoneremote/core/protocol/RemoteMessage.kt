@@ -24,7 +24,6 @@ object MessageType {
     const val SCREEN_REQUEST_KEYFRAME = "SCREEN_REQUEST_KEYFRAME" // Client -> Host: minta CSD + IDR frame
 
     // Perintah dari Client
-    const val ACTION_START_MIRROR = "ACTION_START_MIRROR" // minta Host menyalakan mirror layar
     const val ACTION_WAKE_AND_UNLOCK = "ACTION_WAKE_AND_UNLOCK"
     const val ACTION_OPEN_NOTIF = "ACTION_OPEN_NOTIF"   // {notifId, packageName}
     const val ACTION_LAUNCH_APP = "ACTION_LAUNCH_APP"   // {packageName}

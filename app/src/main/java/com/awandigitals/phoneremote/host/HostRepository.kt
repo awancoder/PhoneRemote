@@ -601,12 +601,6 @@ class HostRepository(
                 }
             }
 
-            MessageType.ACTION_START_MIRROR -> scope.launch {
-                val result = startMirrorForClient()
-                Log.i(TAG, "${message.type} dari ${live.name}: success=${result.success} \"${result.message}\"")
-                live.outbox.trySend(result.toMessage().encode())
-            }
-
             // Langsung diteruskan tanpa coroutine agar urutan DOWN/MOVE/UP terjaga.
             MessageType.ACTION_TOUCH -> RemoteAccessibilityService.instance?.touch(message.payload)
 
@@ -618,16 +612,6 @@ class HostRepository(
 
             else -> Log.d(TAG, "Pesan diabaikan: ${message.type}")
         }
-    }
-
-    private suspend fun startMirrorForClient(): ActionResult {
-        val action = MessageType.ACTION_START_MIRROR
-        if (!prefs.remoteMirrorStart.value) {
-            return ActionResult(action, false, context.tr(R.string.err_remote_start_off))
-        }
-        val service = RemoteAccessibilityService.instance
-            ?: return ActionResult(action, false, context.tr(R.string.err_a11y_off))
-        return service.startScreenMirror { screenMirror.status.value.available }
     }
 
     private suspend fun execute(message: RemoteMessage): ActionResult {

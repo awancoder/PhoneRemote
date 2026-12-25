@@ -81,9 +81,7 @@ class HostViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    val remoteMirrorStart: StateFlow<Boolean> = prefs.remoteMirrorStart
 
-    fun setRemoteMirrorStart(enabled: Boolean) = prefs.setRemoteMirrorStart(enabled)
 
     fun setMirrorAll(value: Boolean) = prefs.setMirrorAll(value)
 

@@ -56,6 +56,7 @@ import com.awandigitals.phoneremote.ui.findActivity
 import com.awandigitals.phoneremote.ui.permissionItems
 import com.awandigitals.phoneremote.ui.startActivitySafely
 
+private const val URL_PRIVACY = "https://apps.awandigitals.com/phone-remote/privacy-policy"
 private const val URL_APPS = "https://apps.awandigitals.com"
 private const val URL_CONTRIBUTE = "https://contribute.awandigitals.com"
 
@@ -124,6 +125,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
             Section(R.string.settings_more) {
                 LinkRow(stringResource(R.string.menu_awan_apps)) { context.openWebsite(URL_APPS) }
                 LinkRow(stringResource(R.string.menu_contribute)) { context.openWebsite(URL_CONTRIBUTE) }
+                LinkRow(stringResource(R.string.menu_privacy)) { context.openWebsite(URL_PRIVACY) }
                 LinkRow(stringResource(R.string.menu_about), onAbout)
             }
         }

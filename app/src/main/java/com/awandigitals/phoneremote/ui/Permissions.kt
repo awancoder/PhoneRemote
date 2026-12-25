@@ -35,6 +35,11 @@ import com.awandigitals.phoneremote.core.permission.PERMISSION_ACCESS_LOCAL_NETW
 import com.awandigitals.phoneremote.core.permission.SettingsIntents
 import com.awandigitals.phoneremote.core.permission.localNetworkPermissionRequired
 
+private enum class Consent(val title: Int, val message: Int) {
+    ACCESSIBILITY(R.string.consent_a11y_title, R.string.consent_a11y_message),
+    NOTIFICATION(R.string.consent_notif_title, R.string.consent_notif_message),
+}
+
 data class PermissionItem(
     val title: String,
     val description: String,
@@ -58,6 +63,22 @@ fun permissionItems(
     val postLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onChanged() }
     val localLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onChanged() }
     val blocked = state.notificationAccess && !state.notificationListenerBound
+    // Penjelasan dan persetujuan sebelum membuka pengaturan izin sensitif (kebijakan Google Play).
+    var consent by rememberSaveable { mutableStateOf<Consent?>(null) }
+    consent?.let { current ->
+        ConfirmDialog(
+            title = stringResource(current.title),
+            message = stringResource(current.message),
+            confirmLabel = stringResource(R.string.action_agree),
+            onConfirm = {
+                context.startActivitySafely(
+                    if (current == Consent.ACCESSIBILITY) SettingsIntents.accessibility()
+                    else SettingsIntents.notificationListener()
+                )
+            },
+            onDismiss = { consent = null },
+        )
+    }
     val grant = stringResource(R.string.action_grant)
 
     val items = mutableListOf(
@@ -79,7 +100,7 @@ fun permissionItems(
                         fallback = SettingsIntents.appDetails(context),
                     )
                 } else {
-                    context.startActivitySafely(SettingsIntents.notificationListener())
+                    consent = Consent.NOTIFICATION
                 }
             },
             secondaryActionLabel = if (blocked) stringResource(R.string.action_reconnect) else null,
@@ -90,19 +111,14 @@ fun permissionItems(
             description = stringResource(R.string.perm_accessibility_desc),
             granted = state.accessibility,
             actionLabel = grant,
-            onAction = { context.startActivitySafely(SettingsIntents.accessibility()) },
+            onAction = { consent = Consent.ACCESSIBILITY },
         ),
         PermissionItem(
             title = stringResource(R.string.perm_battery),
             description = stringResource(R.string.perm_battery_desc),
             granted = state.batteryOptimizationIgnored,
             actionLabel = grant,
-            onAction = {
-                context.startActivitySafely(
-                    SettingsIntents.ignoreBatteryOptimizations(context),
-                    fallback = SettingsIntents.batteryOptimizationList(),
-                )
-            },
+            onAction = { context.startActivitySafely(SettingsIntents.batteryOptimizationList()) },
         ),
         PermissionItem(
             title = stringResource(R.string.perm_notifications),

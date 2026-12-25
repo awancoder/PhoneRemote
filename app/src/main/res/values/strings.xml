@@ -32,8 +32,6 @@
     <string name="host_subtitle">This phone is being controlled</string>
     <string name="menu_switch_role">Change device role</string>
     <string name="section_features">Features</string>
-    <string name="remote_start_title">Allow Client to turn on</string>
-    <string name="remote_start_desc">The screen capture dialog is approved automatically</string>
     <string name="home_confirm_title">Back to home?</string>
     <string name="home_confirm_host">The Host server will stop and connected Clients will be disconnected.</string>
     <string name="home_confirm_action">Go home</string>
@@ -109,7 +107,7 @@
     <string name="host_screen">Host screen</string>
     <string name="pill_ready">Ready</string>
     <string name="pill_inactive">Not active</string>
-    <string name="screen_off_hint">Open full screen to turn it on from here.</string>
+    <string name="screen_off_hint">Turn it on via “Screen mirror” on the Host phone.</string>
     <string name="open_full">Open full screen</string>
     <string name="wake_host">Wake Host</string>
     <string name="host_apps">Apps on Host</string>
@@ -127,8 +125,7 @@
     <string name="no_saved_host">No other saved Hosts.</string>
     <string name="host_list">Host list / add new</string>
     <string name="mirror_inactive">Screen mirror is not active on the Host</string>
-    <string name="mirror_inactive_hint">Turn it on from here, or via “Screen mirror” on the Host.</string>
-    <string name="mirror_enable">Turn on mirror</string>
+    <string name="mirror_inactive_hint">Turn it on via “Screen mirror” on the Host phone.</string>
     <string name="mirror_connecting">Connecting to the Host screen…</string>
     <string name="wake_screen">Wake Host screen</string>
     <string name="connected_to">Connected to %1$s (%2$s)</string>
@@ -165,14 +162,9 @@
     <string name="err_locked">Too many wrong PINs. Try again in 1 minute.</string>
     <string name="err_hello">HELLO message required.</string>
     <string name="err_pin">Wrong PIN.</string>
-    <string name="err_remote_start_off">Turn on “Allow Client to turn on” on the Host phone</string>
     <string name="err_a11y_off">Accessibility Service is not enabled on the Host phone</string>
     <string name="err_a11y_off_long">Accessibility Service is not enabled on the Host phone. Enable it from the permission card in the Host app.</string>
     <string name="res_unknown_cmd">Unknown command</string>
-    <string name="res_mirror_already">Mirror is already active</string>
-    <string name="res_consent_failed">The permission dialog on the Host could not be approved automatically</string>
-    <string name="res_mirror_on">Screen mirror turned on</string>
-    <string name="res_mirror_fail">Could not turn on screen mirror on the Host</string>
     <string name="res_unlocked">Screen is on and unlocked</string>
     <string name="res_need_n">Screen is on, but swipe-unlock needs Android 7.0+</string>
     <string name="res_open">Screen is on and open</string>
@@ -217,7 +209,7 @@
     <string name="perm_accessibility">Accessibility service</string>
     <string name="perm_accessibility_desc">Used on the Host to wake, unlock, open apps and tap/swipe. If greyed out: App info → ⋮ → Allow restricted settings.</string>
     <string name="perm_battery">Ignore battery optimization</string>
-    <string name="perm_battery_desc">Stops the system from killing the connection while the screen is off.</string>
+    <string name="perm_battery_desc">Stops the system from killing the connection while the screen is off. In the list, choose Phone Remote and turn off battery optimization.</string>
     <string name="perm_notifications">Show notifications</string>
     <string name="perm_notifications_desc">Shows the connection status and notifications from the Host.</string>
     <string name="perm_local_network">Local network</string>
@@ -225,8 +217,14 @@
     <string name="app_name">Phone Remote</string>
     <string name="notification_listener_label">Phone Remote – Notification Mirror</string>
     <string name="accessibility_service_label">Phone Remote – Remote Control</string>
-    <string name="accessibility_service_description">Lets the Client phone wake the screen, swipe to unlock, open apps and send taps/swipes to this phone. Screen content is only read to approve the screen capture dialog, when you allow the Client to turn on mirroring.</string>
+    <string name="accessibility_service_description">Lets your paired Client phone wake the screen, swipe to unlock, open apps and notifications, and send taps and swipes to this phone. It does not read screen content.</string>
     <string name="channel_host_service">Host server</string>
     <string name="channel_client_service">Client connection</string>
     <string name="channel_mirrored">Notifications from Host</string>
+    <string name="menu_privacy">Privacy Policy</string>
+    <string name="action_agree">Agree</string>
+    <string name="consent_a11y_title">Accessibility Service</string>
+    <string name="consent_a11y_message">Phone Remote uses the AccessibilityService API so that your paired Client phone can control this phone: wake the screen, swipe to unlock, open apps and notifications, send taps and swipes, and press Back, Home or Recents.\n\nIt does not read screen content and does not collect or send data through this service. You can turn it off at any time in Android settings.\n\nDo you agree?</string>
+    <string name="consent_notif_title">Notification access</string>
+    <string name="consent_notif_message">Phone Remote reads the title and text of notifications from the apps you choose, and sends them to your paired Client phone while the server is running. The local Wi-Fi connection is not encrypted.\n\nDo you agree?</string>
 </resources>

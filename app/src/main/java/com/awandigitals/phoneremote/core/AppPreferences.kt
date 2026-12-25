@@ -58,15 +58,6 @@ class AppPreferences(context: Context) {
         return pin
     }
 
-    // ---------- Host: izinkan Client menyalakan mirror (opt-in, default mati) ----------
-    private val _remoteMirrorStart = MutableStateFlow(sp.getBoolean(KEY_REMOTE_MIRROR_START, false))
-    val remoteMirrorStart: StateFlow<Boolean> = _remoteMirrorStart.asStateFlow()
-
-    fun setRemoteMirrorStart(enabled: Boolean) {
-        sp.edit { putBoolean(KEY_REMOTE_MIRROR_START, enabled) }
-        _remoteMirrorStart.value = enabled
-    }
-
     // ---------- Host: Akses Jarak Jauh (Internet / Hybrid WebRTC) ----------
     /** Device ID permanen 9 digit (mirip RustDesk/AnyDesk) untuk remote via server Rust. */
     val hostDeviceId: StateFlow<String> get() = _hostDeviceId
@@ -138,11 +129,6 @@ class AppPreferences(context: Context) {
 
     fun shouldMirror(packageName: String): Boolean =
         _mirrorAll.value || packageName in _mirroredPackages.value
-
-    // ---------- Host: aksesibilitas pernah dinyalakan pengguna (untuk dipulihkan) ----------
-    var keepAccessibility: Boolean
-        get() = sp.getBoolean(KEY_KEEP_ACCESSIBILITY, false)
-        set(value) = sp.edit { putBoolean(KEY_KEEP_ACCESSIBILITY, value) }
 
     // ---------- Host: apakah service seharusnya berjalan (untuk restart sticky) ----------
     var hostEnabled: Boolean
@@ -312,10 +298,8 @@ class AppPreferences(context: Context) {
         private const val KEY_REMOTE_ENABLED = "remote_access_enabled"
         private const val KEY_SIGNALING_URL = "signaling_url"
         private const val KEY_MIRROR_ALL = "mirror_all"
-        private const val KEY_REMOTE_MIRROR_START = "remote_mirror_start"
         private const val KEY_MIRRORED_PACKAGES = "mirrored_packages"
         private const val KEY_HOST_ENABLED = "host_enabled"
-        private const val KEY_KEEP_ACCESSIBILITY = "keep_accessibility"
         private const val KEY_CLIENT_PIN = "client_pin"
         private const val KEY_MANUAL_HOST = "manual_host"
         private const val KEY_MANUAL_PORT = "manual_port"

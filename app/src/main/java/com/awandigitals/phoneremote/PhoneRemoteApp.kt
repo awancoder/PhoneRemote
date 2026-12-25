@@ -9,7 +9,6 @@ import com.awandigitals.phoneremote.core.notification.NotificationChannels
 import com.awandigitals.phoneremote.core.permission.PermissionChecker
 import com.awandigitals.phoneremote.discovery.NsdAdvertiser
 import com.awandigitals.phoneremote.discovery.NsdDiscovery
-import com.awandigitals.phoneremote.host.AccessibilityKeeper
 import com.awandigitals.phoneremote.host.HostForegroundService
 import com.awandigitals.phoneremote.host.HostRepository
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +24,6 @@ class PhoneRemoteApp : Application() {
         super.onCreate()
         NotificationChannels.ensure(this)
         container = AppContainer(this)
-        if (container.prefs.keepAccessibility) AccessibilityKeeper.restore(this)
     }
 
     companion object {

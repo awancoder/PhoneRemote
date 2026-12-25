@@ -50,8 +50,7 @@ Aksesibilitas pada APK hasil sideload di Android 13+: Info Aplikasi → ⋮ → 
 | `main` | Open source / sideload | Fitur lengkap: mirror bisa dinyalakan dari Client (dialog disetujui lewat Aksesibilitas), pemulihan Aksesibilitas setelah force stop. |
 | `google-play` | Google Play | Fitur dan izin yang tidak sesuai kebijakan Play dihapus. |
 
-Opsional di `main`, agar Aksesibilitas menyala kembali setelah force stop:
-`adb shell pm grant com.awandigitals.phoneremote android.permission.WRITE_SECURE_SETTINGS`
+Kamu sedang melihat branch `google-play`: mirror layar harus dinyalakan langsung di HP Host.
 
 Koneksi Wi-Fi lokal **tidak dienkripsi**. Pakai hanya di jaringan yang kamu percaya, pada HP milikmu atau yang diizinkan.
 

@@ -270,10 +270,6 @@ fun MirrorSurfaceView(
                         color = Color.White.copy(alpha = 0.78f),
                         textAlign = TextAlign.Center,
                     )
-                    Spacer(Modifier.height(16.dp))
-                    FilledTonalButton(onClick = vm::startHostMirror) {
-                        Text(stringResource(R.string.mirror_enable))
-                    }
                 }
             } else if (!hasRenderedFrame) {
                 Column(
