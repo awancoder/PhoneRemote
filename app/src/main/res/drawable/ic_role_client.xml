@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HP dengan titik sentuh (Client / pengendali). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M8,3h8a2,2 0,0 1,2 2v14a2,2 0,0 1,-2 2h-8a2,2 0,0 1,-2 -2v-14a2,2 0,0 1,2 -2zM12,8.500a3.500,3.500 0,1 1,0 7a3.500,3.500 0,1 1,0 -7zM11,18h2"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.700" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12,10.700a1.300,1.300 0,1 1,0 2.600a1.300,1.300 0,1 1,0 -2.600z" />
+</vector>

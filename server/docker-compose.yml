@@ -1,0 +1,32 @@
+services:
+  signaling:
+    build: .
+    container_name: phone-remote-signaling
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      BIND_ADDR: "0.0.0.0:8081"
+      RUST_LOG: "${RUST_LOG:-phone_remote_signaling=info}"
+      STUN_URLS: "${STUN_URLS:-stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302}"
+      TURN_URLS: "${TURN_URLS:-}"
+      TURN_SECRET: "${TURN_SECRET:-}"
+      TURN_TTL_SECS: "${TURN_TTL_SECS:-43200}"
+      MAX_FAILED_ATTEMPTS: "${MAX_FAILED_ATTEMPTS:-5}"
+      LOCKOUT_SECS: "${LOCKOUT_SECS:-60}"
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    container_name: phone-remote-coturn
+    restart: unless-stopped
+    # network_mode: host paling optimal di VPS Linux untuk UDP relay WebRTC (port 3478 & 49152-49252).
+    # Jika menjalankan Docker Desktop di Windows/macOS lokal, ganti dengan `ports` mapping biasa.
+    network_mode: host
+    volumes:
+      - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf:ro
+    command:
+      - "-c"
+      - "/etc/coturn/turnserver.conf"
+      - "--realm=${TURN_REALM:-remote.example.com}"
+      - "--static-auth-secret=${TURN_SECRET:-ganti-dengan-secret-acak-panjang}"
+      - "--external-ip=${PUBLIC_IP:-127.0.0.1}"

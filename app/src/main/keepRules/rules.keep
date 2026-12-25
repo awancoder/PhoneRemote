@@ -1,0 +1,8 @@
+# R8 rules proyek. AGP menggabungkan semua file di src/main/keepRules.
+# Dokumentasi: https://d.android.com/r/tools/r8/keep-rules
+
+# Ktor merujuk java.lang.management hanya untuk mendeteksi debugger IntelliJ
+# (io.ktor.util.debug.IntellijIdeaDebugDetector). Kelas ini tidak ada di Android dan
+# tidak pernah dipakai di sana, jadi aman diabaikan.
+-dontwarn java.lang.management.ManagementFactory
+-dontwarn java.lang.management.RuntimeMXBean
