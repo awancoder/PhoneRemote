@@ -23,3 +23,4 @@ local.properties
 *.keystore
 .env
 /server/target/
+.awanapps/play-store/accessibility-disclosure-demo.mp4
